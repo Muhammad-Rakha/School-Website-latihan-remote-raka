@@ -11,7 +11,6 @@
 !.yarn/versions
 
 # markdown files
-*.md
 
 # testing
 /coverage
