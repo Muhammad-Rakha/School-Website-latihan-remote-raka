@@ -20,7 +20,6 @@ export default function HomePage() {
       <GalleryPageContent galleryImages={[]} /> {/* Placeholder for gallery content */}
       <NewsSection initialNews={news} />
       <ContactSection />
-      <AdminDashboardPage />
       {/* Next up: News, Gallery, Contact */}
     </>
   );

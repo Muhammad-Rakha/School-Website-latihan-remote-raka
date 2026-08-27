@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils";
 
 type LogoProps = {
   theme?: "onLight" | "onDark";
+  className?: string;
 };
 
-export function Logo({ theme = "onLight" }: LogoProps) {
+export function Logo({ theme = "onLight", className }: LogoProps) {
   const isDark = theme === "onDark";
 
   return (
-    <Link href="/" className="flex items-center gap-3">
+    <Link href="/" className={cn("flex items-center gap-3", className)}>
       <span
         className={cn(
           "flex size-11 items-center justify-center rounded-full border shadow-sm",

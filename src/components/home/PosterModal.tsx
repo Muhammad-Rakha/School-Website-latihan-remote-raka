@@ -30,8 +30,8 @@ export function PosterModal({ posters }: { posters: Poster[] }) {
   const resumeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Auto-open once per browser (localStorage persists the "seen" flag).
-  // Auto-open once per browser (localStorage persists the "seen" flag).
   useEffect(() => {
+    if (posters.length === 0) return;
     try {
       const seen = window.localStorage.getItem(STORAGE_KEY);
       if (seen) return;
@@ -43,11 +43,11 @@ export function PosterModal({ posters }: { posters: Poster[] }) {
     } catch {
       // localStorage unavailable (e.g. private browsing) — skip auto-open silently.
     }
-  }, [open]);
+  }, [open, posters.length]);
 
   // Autoplay while open and not paused.
   useEffect(() => {
-    if (!isOpen || paused) return;
+    if (!isOpen || paused || posters.length === 0) return;
     const interval = setInterval(() => {
       setActiveIndex((i) => (i + 1) % posters.length);
     }, AUTOPLAY_MS);
@@ -66,6 +66,7 @@ export function PosterModal({ posters }: { posters: Poster[] }) {
   }, [isOpen, activeIndex]);
 
   function goTo(index: number) {
+    if (posters.length === 0) return;
     setActiveIndex(((index % posters.length) + posters.length) % posters.length);
     setPaused(true);
     if (resumeTimeout.current) clearTimeout(resumeTimeout.current);

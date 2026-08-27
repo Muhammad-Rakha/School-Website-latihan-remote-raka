@@ -72,7 +72,7 @@ function LoginForm() {
                   id="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="admin"
+                  placeholder=""
                   autoComplete="username"
                   className="pl-10"
                   required
@@ -93,6 +93,7 @@ function LoginForm() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete="current-password"
+                  
                   className="pl-10"
                   required
                 />
